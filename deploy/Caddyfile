@@ -1,0 +1,13 @@
+# /etc/caddy/Caddyfile — HTTPS automatique (Let's Encrypt) devant MIL.
+# Sous-domaine mil.cabinet-tb.tn : enregistrement DNS de type A (et AAAA) « mil » vers l'adresse du serveur OVH.
+mil.cabinet-tb.tn {
+	encode gzip
+	request_body {
+		max_size 50MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:8765
+}

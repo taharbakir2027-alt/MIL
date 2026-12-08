@@ -1,0 +1,22 @@
+name: Contrôles MIL
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances
+        run: pip install -r requirements.txt pytest pyflakes pip-audit
+      - name: Analyse du code
+        run: pyflakes mil tests verification_reelle.py
+      - name: Tests (sécurité, API, moteurs, apprentissage)
+        run: python -m pytest tests -q
+      - name: Vulnérabilités connues des dépendances
+        run: pip-audit -r requirements.txt

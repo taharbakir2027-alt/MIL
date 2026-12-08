@@ -1,0 +1,9 @@
+requests>=2.31
+mcp>=2.3              # applications connectées (protocole MCP)
+pypdf>=4.0            # PDF
+pypdfium2>=4.0        # PDF scannés (rendu des pages en images)
+Pillow>=10.0          # photos et images
+python-docx>=1.1      # Word
+openpyxl>=3.1         # Excel
+python-pptx>=1.0      # PowerPoint
+# Optionnel — aperçu visuel des pages pour le design : pip install playwright && playwright install chromium

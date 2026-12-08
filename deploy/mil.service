@@ -1,0 +1,40 @@
+# /etc/systemd/system/mil.service — MIL comme service système, avec cloisonnement renforcé.
+[Unit]
+Description=MIL - assistant IA de MIL Solutions
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mil
+Group=mil
+WorkingDirectory=/opt/mil
+EnvironmentFile=/etc/mil/mil.env
+ExecStart=/opt/mil/.venv/bin/python -m mil web
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Cloisonnement : MIL ne peut écrire que dans ses propres dossiers et n'a aucun privilège.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/opt/mil/donnees /opt/mil/espace_travail /opt/mil/connaissances
+
+[Install]
+WantedBy=multi-user.target

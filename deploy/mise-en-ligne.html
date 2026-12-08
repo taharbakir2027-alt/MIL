@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#210340">
+<title>MIL · mise en ligne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  procédure technique, sobre et rassurante
+   IDEA   la check-list d'un technicien : chaque étape se coche, chaque commande se copie
+   PICTURE la barre d'avancement et les cartes d'étapes elles-mêmes
+   COLOUR charte MIL : nuit #210340, violet #7542e5, lavande #f1ebff, blanc
+   TYPE   Fraunces 800 pour MIL, Inter pour le texte, monospace pour les commandes
+   LAYOUT en-tête nuit avec l'avancement, sommaire horizontal, une colonne de cartes */
+:root{--violet:#7542e5;--violet-600:#592acb;--navy:#210340;--navy-3:#18022f;--sky:#f1ebff;--sky-2:#e2d5ff;--accent:#c7a8ff;--ink:#210340;--heading:#1a0533;--muted:#4b3d66;--line:#e7e1f2;--ok:#1f7a4d;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:#fbf9ff;color:var(--ink);font:16px/1.6 "Inter","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--violet-600);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
+.bar{max-width:980px;margin:0 auto;padding:12px max(16px,3vw);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mil{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.9rem;letter-spacing:-.02em;line-height:1}
+.sub{border-left:1px solid rgba(255,255,255,.25);padding-left:12px;font-size:.82rem;color:#cfc2ea;line-height:1.3}
+.sub b{display:block;color:#fff;font-size:.92rem}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
+.track{width:160px;height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:980px;margin:0 auto;padding:0 max(16px,3vw) 10px;scrollbar-width:thin}
+nav a{flex:none;color:#cfc2ea;text-decoration:none;font-size:.82rem;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.16)}
+nav a.ok{color:#fff;background:rgba(117,66,229,.5);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px max(16px,3vw) 64px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem);line-height:1.08;letter-spacing:-.02em;color:var(--heading);margin:8px 0 10px;text-wrap:balance}
+.intro p{color:var(--muted);max-width:70ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 2px rgba(33,3,64,.05),0 10px 30px -20px rgba(33,3,64,.25)}
+.card.ok{border-color:#a9dcbf;background:#fbfffc}
+.card-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h2{font-size:1.25rem;letter-spacing:-.01em;color:var(--heading);margin:4px 0}
+.done{display:inline-flex;gap:8px;align-items:center;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;padding:6px 12px;border-radius:99px;background:var(--sky);min-height:36px}
+.done input{width:18px;height:18px;accent-color:var(--ok);margin:0}
+.card.ok .done{background:#e3f5eb;color:var(--ok)}
+.card li{margin:4px 0}.card ol,.card ul{padding-left:22px}
+code{background:var(--sky);padding:1px 5px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+.codebox{background:var(--navy-3);border-radius:12px;margin:10px 0;overflow:hidden}
+.codebar{display:flex;justify-content:flex-end;padding:6px 8px 0}
+pre{background:var(--navy-3);color:#f3edff;margin:0;padding:6px 16px 14px;overflow-x:auto;font-size:.86rem;line-height:1.5}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal;white-space:pre}
+.copy{font:600 .78rem "Inter",sans-serif;color:var(--navy);background:var(--accent);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:32px}
+.copy:hover{background:#dccbff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{color:var(--heading)}
+blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--sky);border-radius:0 10px 10px 0}
+.reset{background:none;border:0;color:#cfc2ea;font:600 .8rem "Inter",sans-serif;cursor:pointer;text-decoration:underline}
+@media (max-width:600px){.track{width:90px}.sub{display:none}table{font-size:13px}pre{font-size:.8rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="mil">MIL</span><span class="sub"><b>Mise en ligne</b>mil.cabinet-tb.tn</span>
+    <div class="prog"><span id="count">0 / 11 étapes</span><div class="track"><div class="fill" id="fill"></div></div><button class="reset" id="reset" type="button">Réinitialiser</button></div>
+  </div>
+  <nav aria-label="Étapes"><a href="#s0">Avant de commencer</a><a href="#s1">Étape 1</a><a href="#s2">Étape 2</a><a href="#s3">Étape 3</a><a href="#s4">Étape 4</a><a href="#s5">Étape 5</a><a href="#s6">Étape 6</a><a href="#s7">Étape 7</a><a href="#s8">Étape 8</a><a href="#s9">Étape 9</a><a href="#s10">Étape 10</a><a href="#s11">Étape 11 (plus tard)</a><a href="#s12">En cas de problème</a><a href="#s13">Annexe A — Déposer le code sur GitHub depuis votre ordinateur</a></nav>
+</header>
+<main>
+  <h1>Mettre MIL en ligne sur mil.cabinet-tb.tn</h1>
+  <div class="intro"><p>Durée : environ 2 heures. Les intitulés des menus OVH, Supabase et GitHub peuvent varier légèrement selon
+leurs mises à jour. Les commandes se copient telles quelles ; seul <code>VOTRE-NOM</code> (votre nom d'utilisateur GitHub)
+et l'adresse IP du serveur sont à remplacer.</p></div>
+  <section class="card" id="s0"><div class="card-head"><h2>Avant de commencer</h2></div><ul>
+<li>Vos comptes <strong>GitHub</strong>, <strong>Supabase</strong> et <strong>OVH</strong> ouverts dans le navigateur.</li>
+<li>La boîte e-mail <strong>t.bakir@tb.tn</strong> opérationnelle : c'est elle qui recevra les codes de connexion.</li>
+<li>L'accès à la <strong>zone DNS de cabinet-tb.tn</strong> (là où vous avez créé <code>audit.cabinet-tb.tn</code>).</li>
+<li>Un terminal sur votre ordinateur (Windows : PowerShell ; Mac : Terminal).</li>
+<li>Le mot de passe initial de l'administrateur, que vous avez choisi (il n'est écrit dans aucun fichier) : il ne sera saisi qu'une fois (étape 7) puis
+  remplacé obligatoirement à la première connexion.</li>
+</ul></section>
+<section class="card" id="s1"><div class="card-head"><h2>Étape 1 — GitHub : dépôt privé</h2><label class="done"><input type="checkbox" data-step="s1"> Étape terminée</label></div><ol>
+<li>Sur github.com : <strong>New repository</strong> → nom <code>mil</code> → <strong>Private</strong> → ne cochez <strong>rien</strong> (pas de README, pas de
+   .gitignore, pas de licence). Le dépôt doit être vide.</li>
+<li>Votre compte : <strong>Settings → Password and authentication</strong> → vérifiez que l'authentification à deux
+   facteurs est activée.</li>
+<li>Transmettez l'adresse du dépôt (ex. <code>github.com/VOTRE-NOM/mil</code>) à Claude, qui y déposera le code.
+   (Autre possibilité : depuis l'archive <code>mil.zip</code> fournie, voir l'annexe A.)</li>
+<li>Une fois le code déposé, dans le dépôt : <strong>Settings → Code security</strong> → activez <em>Dependabot alerts</em>,
+   <em>Secret scanning</em> et <em>Push protection</em>. Puis <strong>Settings → Branches → Add rule</strong> sur <code>main</code> →
+   <em>Require status checks to pass</em> → cochez « Contrôles MIL / tests ».</li>
+</ol></section>
+<section class="card" id="s2"><div class="card-head"><h2>Étape 2 — Supabase : projet dédié aux codes de connexion</h2><label class="done"><input type="checkbox" data-step="s2"> Étape terminée</label></div><p>Un projet séparé de celui du portail d'audit évite de modifier ses e-mails et isole les deux applications.</p>
+<ol>
+<li><strong>New project</strong> → nom <code>mil-auth</code> → région Europe (Paris ou Francfort) → mot de passe de base de données
+   long et aléatoire (à garder dans votre gestionnaire de mots de passe ; MIL ne l'utilise pas).</li>
+<li><strong>Authentication → Sign In / Providers → Email</strong> :</li>
+<li>fournisseur Email <strong>activé</strong> ;</li>
+<li><strong>Allow new users to sign up : désactivé</strong> (MIL n'inscrit personne : c'est vous qui ajoutez les comptes) ;</li>
+<li><strong>Email OTP Expiration</strong> : <code>600</code> secondes (10 minutes).</li>
+<li><strong>Authentication → Emails → SMTP Settings</strong> : activez un <strong>SMTP personnalisé</strong>. C'est indispensable : le
+   service d'envoi par défaut de Supabase est limité et ne livre pas aux adresses extérieures à votre équipe
+   Supabase. Avec une adresse e-mail OVH (ex. <code>no-reply@cabinet-tb.tn</code>) :</li>
+<li>hôte <code>ssl0.ovh.net</code>, port <code>465</code>, identifiant = l'adresse complète, mot de passe de cette boîte ;</li>
+<li>expéditeur : <code>MIL &lt;no-reply@cabinet-tb.tn&gt;</code>.
+   Dans la zone DNS de cabinet-tb.tn, l'enregistrement SPF doit inclure <code>include:mx.ovh.com</code> (souvent déjà
+   présent) ; activez DKIM dans l'espace e-mail OVH. Sans cela, les codes risquent d'arriver en indésirables.</li>
+<li><strong>Authentication → Emails → Templates → Magic Link</strong> :</li>
+<li>Sujet : <code>Votre code de connexion à MIL</code></li>
+<li>Contenu (remplacez tout) :
+     <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Connexion à MIL<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Votre code de vérification :<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">style</span><span class="o">=</span><span class="s">"font-size:28px;font-weight:bold;letter-spacing:6px"</span><span class="p">&gt;</span>{{ .Token }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Il expire dans 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message
+et prévenez l'administrateur de MIL.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+   <code>{{ .Token }}</code> est le code : sans lui, l'e-mail contiendrait un lien inutilisable par MIL.</li>
+<li><strong>Authentication → Users → Add user → Create new user</strong> : <code>t.bakir@tb.tn</code>, un mot de passe long et
+   aléatoire (MIL ne s'en sert pas), <strong>Auto Confirm User coché</strong>. À refaire pour chaque futur utilisateur de MIL.</li>
+<li><strong>Project Settings → API Keys</strong> : notez l'<strong>URL du projet</strong> (<code>https://xxxx.supabase.co</code>) et la clé
+   <strong>publishable</strong> (<code>sb_publishable_…</code>). N'utilisez jamais la clé <em>secret</em> / <em>service_role</em>.</li>
+</ol></section>
+<section class="card" id="s3"><div class="card-head"><h2>Étape 3 — OVH : le serveur</h2><label class="done"><input type="checkbox" data-step="s3"> Étape terminée</label></div><ol>
+<li>Sur votre ordinateur, créez une clé SSH (si vous n'en avez pas) :
+   <div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"mil-ovh"</span>
+</code></pre></div>
+   La clé publique est le fichier <code>.ssh/id_ed25519.pub</code> de votre dossier personnel.</li>
+<li><strong>OVHcloud Manager → Bare Metal Cloud → VPS → Commander</strong> :</li>
+<li>système <strong>Ubuntu 24.04</strong> ; localisation en <strong>France</strong> ;</li>
+<li>au moins <strong>8 vCPU et 24 Go de RAM</strong> (phase 1 : modèles d'IA sans carte graphique) ;</li>
+<li>ajoutez votre clé SSH publique lors de la commande ;</li>
+<li>option <em>sauvegarde automatisée</em> recommandée.
+   Utilisez un serveur <strong>distinct</strong> de celui du portail d'audit (54.36.31.145) : une faille sur l'un
+   n'atteint pas l'autre.</li>
+<li>Notez l'<strong>adresse IPv4</strong> (et IPv6) du VPS, reçue par e-mail et visible dans le Manager.</li>
+</ol></section>
+<section class="card" id="s4"><div class="card-head"><h2>Étape 4 — Créer le sous-domaine mil.cabinet-tb.tn</h2><label class="done"><input type="checkbox" data-step="s4"> Étape terminée</label></div><ol>
+<li>Ouvrez la zone DNS de <strong>cabinet-tb.tn</strong> :</li>
+<li>si elle est chez OVH : <strong>Web Cloud → Noms de domaine → cabinet-tb.tn → Zone DNS → Ajouter une entrée</strong> ;</li>
+<li>sinon : chez le registraire .tn où vous avez créé <code>audit.cabinet-tb.tn</code>.</li>
+<li>Ajoutez une entrée de type <strong>A</strong> : sous-domaine <code>mil</code>, cible = <strong>IPv4 du VPS</strong>, TTL par défaut.</li>
+<li>Si le VPS a une IPv6 : ajoutez une entrée <strong>AAAA</strong> : sous-domaine <code>mil</code>, cible = IPv6 du VPS.</li>
+<li>Vérifiez (quelques minutes à quelques heures) depuis votre ordinateur :
+   <div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>mil.cabinet-tb.tn
+</code></pre></div>
+   L'adresse du VPS doit apparaître. Ne passez à l'étape 8 qu'une fois ce point vérifié.</li>
+</ol></section>
+<section class="card" id="s5"><div class="card-head"><h2>Étape 5 — Sécuriser le serveur</h2><label class="done"><input type="checkbox" data-step="s5"> Étape terminée</label></div><p>Connectez-vous (remplacez l'adresse) :
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>ubuntu@ADRESSE-IP-DU-VPS
+</code></pre></div>
+Puis, sur le serveur :
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>full-upgrade<span class="w"> </span>-y<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3-venv<span class="w"> </span>git<span class="w"> </span>ufw<span class="w"> </span>fail2ban<span class="w"> </span>unattended-upgrades<span class="w"> </span>caddy
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>deny<span class="w"> </span>incoming<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>allow<span class="w"> </span>outgoing<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">80</span>,443/tcp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>ufw<span class="w"> </span>--force<span class="w"> </span><span class="nb">enable</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dpkg-reconfigure<span class="w"> </span>-plow<span class="w"> </span>unattended-upgrades
+</code></pre></div>
+Connexion SSH par clé uniquement :
+<div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/ssh/sshd_config.d/90-mil.conf<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh
+</code></pre></div>
+<strong>Gardez cette session ouverte</strong> et vérifiez dans un second terminal que <code>ssh ubuntu@ADRESSE-IP-DU-VPS</code>
+fonctionne toujours. Redémarrez ensuite si le système le demande : <code>sudo reboot</code>.</p></section>
+<section class="card" id="s6"><div class="card-head"><h2>Étape 6 — Modèles d'IA (Ollama)</h2><label class="done"><input type="checkbox" data-step="s6"> Étape terminée</label></div><p><div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://ollama.com/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>pull<span class="w"> </span>qwen3:8b<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen3:4b<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ollama<span class="w"> </span>pull<span class="w"> </span>qwen2.5vl:7b
+</code></pre></div>
+Vérification : <code>ollama list</code> affiche les trois modèles. Ollama n'écoute que sur la machine elle-même
+(127.0.0.1) : n'ouvrez <strong>jamais</strong> son port 11434 sur Internet.</p></section>
+<section class="card" id="s7"><div class="card-head"><h2>Étape 7 — Installer MIL</h2><label class="done"><input type="checkbox" data-step="s7"> Étape terminée</label></div><ol>
+<li>Clé de déploiement (lecture seule) pour que le serveur lise le dépôt privé :
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">"mil-deploy"</span><span class="w"> </span>-f<span class="w"> </span>/root/.ssh/mil_deploy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>cat<span class="w"> </span>/root/.ssh/mil_deploy.pub
+</code></pre></div>
+   Dans GitHub : dépôt <code>mil</code> → <strong>Settings → Deploy keys → Add deploy key</strong> → titre <code>Serveur OVH</code> → collez la
+   ligne affichée → <strong>ne cochez pas</strong> <em>Allow write access</em>.</li>
+<li>Récupérer le code (remplacez <code>VOTRE-NOM</code>) :
+   <div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'Host github-mil\n  HostName github.com\n  User git\n  IdentityFile /root/.ssh/mil_deploy\n  IdentitiesOnly yes\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/root/.ssh/config
+</code></pre></div>
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>github-mil:VOTRE-NOM/mil.git<span class="w"> </span>/opt/mil
+</code></pre></div>
+   À la question sur l'authenticité de github.com, comparez l'empreinte affichée (<code>SHA256:…</code>) à celle publiée
+   par GitHub pour la même famille de clé (ED25519, ECDSA ou RSA), sur la page officielle ouverte dans votre
+   navigateur : <a href="https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints</a>
+   — elles doivent être identiques au caractère près. Répondez <code>yes</code> seulement dans ce cas.</li>
+<li>Installation (le code appartient à root, en lecture seule pour MIL ; MIL n'écrit que dans ses dossiers de données) :
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>useradd<span class="w"> </span>--system<span class="w"> </span>--no-create-home<span class="w"> </span>--home-dir<span class="w"> </span>/nonexistent<span class="w"> </span>--shell<span class="w"> </span>/usr/sbin/nologin<span class="w"> </span>mil
+</code></pre></div>
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>donnees<span class="w"> </span>espace_travail<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>mil:mil<span class="w"> </span>donnees<span class="w"> </span>espace_travail<span class="w"> </span>connaissances<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>donnees
+</code></pre></div>
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>cp<span class="w"> </span>deploy/config.production.toml<span class="w"> </span>config.toml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chown<span class="w"> </span>root:mil<span class="w"> </span>config.toml<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>config.toml
+</code></pre></div></li>
+<li>Secrets Supabase (valeurs de l'étape 2.6) :
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span>/opt/mil/deploy/mil.env.exemple<span class="w"> </span>/etc/mil/mil.env<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/mil/mil.env
+</code></pre></div>
+   Remplacez les deux lignes <code>SUPABASE_URL=</code> et <code>SUPABASE_CLE=</code>, puis enregistrez (Ctrl+O, Entrée, Ctrl+X).</li>
+<li>Vérification de l'installation (1 à 2 minutes ; tous les tests doivent passer) :
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>pytest<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests<span class="w"> </span>-q
+</code></pre></div></li>
+<li>Compte administrateur — saisissez deux fois le mot de passe initial quand c'est demandé :
+   <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>mil<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>mil<span class="w"> </span>initialiser
+</code></pre></div></li>
+</ol></section>
+<section class="card" id="s8"><div class="card-head"><h2>Étape 8 — Service MIL et HTTPS</h2><label class="done"><input type="checkbox" data-step="s8"> Étape terminée</label></div><p><div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>cp<span class="w"> </span>deploy/mil.service<span class="w"> </span>/etc/systemd/system/<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>mil<span class="w"> </span>--no-pager
+</code></pre></div>
+L'état doit être <code>active (running)</code>. Puis le HTTPS (le sous-domaine doit déjà répondre, étape 4) :
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>cp<span class="w"> </span>deploy/Caddyfile<span class="w"> </span>/etc/caddy/Caddyfile<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>caddy<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span>/etc/caddy/Caddyfile<span class="w"> </span>--adapter<span class="w"> </span>caddyfile<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>caddy
+</code></pre></div>
+Vérification (doit afficher <code>HTTP/2 200</code> et <code>strict-transport-security</code>) :
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>https://mil.cabinet-tb.tn/connexion
+</code></pre></div></p></section>
+<section class="card" id="s9"><div class="card-head"><h2>Étape 9 — Première connexion</h2><label class="done"><input type="checkbox" data-step="s9"> Étape terminée</label></div><ol>
+<li>Ouvrez <strong>https://mil.cabinet-tb.tn</strong> → <code>t.bakir@tb.tn</code> + le mot de passe initial.</li>
+<li>Saisissez le <strong>code reçu par e-mail</strong>.</li>
+<li>Choisissez votre <strong>mot de passe personnel</strong> (12 caractères minimum, 3 types, sans « bakir »). Le mot de
+   passe initial cesse alors de fonctionner.</li>
+<li><strong>Apprentissage → Tester le fonctionnement réel de MIL → banc d'essai</strong> → <em>Lancer les tests</em>. Sans carte
+   graphique, comptez plusieurs minutes.</li>
+<li>Pour chaque collaborateur :</li>
+<li>MIL : <strong>Apprentissage → Utilisateurs</strong> → adresse e-mail → <em>Créer le compte</em> → transmettez le mot de
+     passe temporaire par un canal sûr (en personne, par téléphone) ;</li>
+<li>Supabase : ajoutez la même adresse (étape 2.5), sinon elle ne recevra pas de code.</li>
+</ol></section>
+<section class="card" id="s10"><div class="card-head"><h2>Étape 10 — Exploitation</h2><label class="done"><input type="checkbox" data-step="s10"> Étape terminée</label></div><ul>
+<li><strong>Mises à jour de MIL</strong> (après chaque modification poussée sur GitHub et validée par les contrôles) :
+  <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>.venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>mil
+</code></pre></div></li>
+<li><strong>Journal de sécurité</strong> :
+  <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>-u<span class="w"> </span>mil<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>mil<span class="w"> </span>journal<span class="w"> </span><span class="m">50</span>
+</code></pre></div></li>
+<li><strong>Journaux techniques</strong> : <code>sudo journalctl -u mil -n 100</code> et <code>sudo journalctl -u caddy -n 100</code>.</li>
+<li><strong>Sauvegardes</strong> : option de sauvegarde automatisée du VPS (OVH) ; idéalement en plus une copie chiffrée
+  quotidienne de <code>/opt/mil/donnees</code> et <code>/opt/mil/connaissances</code> vers OVH Object Storage (outil <code>restic</code>).
+  Testez une restauration chaque trimestre.</li>
+<li><strong>Système</strong> : les mises à jour de sécurité s'installent seules ; redémarrez quand
+  <code>/var/run/reboot-required</code> existe.</li>
+</ul></section>
+<section class="card" id="s11"><div class="card-head"><h2>Étape 11 (plus tard) — Serveur avec carte graphique</h2><label class="done"><input type="checkbox" data-step="s11"> Étape terminée</label></div><p>Pour des réponses rapides et un modèle plus capable :
+1. OVHcloud <strong>Public Cloud → Instances → GPU</strong> (ex. carte L4 ou L40S), Ubuntu 24.04, même région.
+2. Relier les deux machines par le <strong>réseau privé OVH (vRack)</strong> ; installer Ollama sur l'instance GPU
+   (<code>OLLAMA_HOST</code> sur l'adresse privée uniquement), télécharger par exemple <code>qwen3:32b</code> et <code>qwen2.5vl:32b</code>.
+3. Dans <code>/opt/mil/config.toml</code>, <code>[moteurs.principal]</code> : <code>url = "http://ADRESSE-PRIVÉE:11434"</code>, <code>modele = "qwen3:32b"</code>,
+   <code>modele_vision = "qwen2.5vl:32b"</code> ; puis <code>sudo systemctl restart mil</code>. Le VPS reste le moteur de secours.
+Le port d'Ollama ne doit être accessible que par le réseau privé, jamais depuis Internet.</p></section>
+<section class="card" id="s12"><div class="card-head"><h2>En cas de problème</h2></div><table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable et solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le site ne s'ouvre pas</td>
+<td>DNS pas encore propagé (<code>nslookup</code>), ou Caddy : <code>sudo journalctl -u caddy -n 50</code>.</td>
+</tr>
+<tr>
+<td>« Service de double authentification injoignable »</td>
+<td><code>/etc/mil/mil.env</code> incorrect ; puis <code>sudo systemctl restart mil</code>.</td>
+</tr>
+<tr>
+<td>« Cette adresse n'est pas enregistrée… »</td>
+<td>Ajouter l'adresse dans Supabase → Authentication → Users (étape 2.5).</td>
+</tr>
+<tr>
+<td>Aucun code reçu</td>
+<td>Dossier indésirables ; SMTP Supabase (étape 2.3) ; SPF/DKIM du domaine.</td>
+</tr>
+<tr>
+<td>L'e-mail contient un lien au lieu d'un code</td>
+<td>Modèle <em>Magic Link</em> sans <code>{{ .Token }}</code> (étape 2.4).</td>
+</tr>
+<tr>
+<td>Compte verrouillé</td>
+<td><code>cd /opt/mil &amp;&amp; sudo -u mil .venv/bin/python -m mil utilisateur deverrouiller t.bakir@tb.tn</code></td>
+</tr>
+<tr>
+<td>MIL ne démarre pas</td>
+<td><code>sudo journalctl -u mil -n 50</code> : le message indique la cause (HTTPS, Supabase, administrateur absent).</td>
+</tr>
+<tr>
+<td>Réponses très lentes</td>
+<td>Normal sans carte graphique ; voir l'étape 11.</td>
+</tr>
+</tbody>
+</table></section>
+<section class="card" id="s13"><div class="card-head"><h2>Annexe A — Déposer le code sur GitHub depuis votre ordinateur</h2></div><p>Si vous préférez le faire vous-même à partir de l'archive <code>mil.zip</code> (Git installé sur votre ordinateur) :
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"MIL : première version"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/VOTRE-NOM/mil.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div></p></section>
+</main>
+<script>
+{
+  const KEY = "mil-mise-en-ligne", total = 11;
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* stockage indisponible */ } };
+  const boxes = [...document.querySelectorAll("input[data-step]")];
+  function render() {
+    let n = 0;
+    boxes.forEach(b => {
+      const on = !!state[b.dataset.step]; b.checked = on; n += on;
+      document.getElementById(b.dataset.step).classList.toggle("ok", on);
+      document.querySelector('nav a[href="#' + b.dataset.step + '"]').classList.toggle("ok", on);
+    });
+    document.getElementById("count").textContent = n + " / " + total + " étapes";
+    document.getElementById("fill").style.width = (100 * n / total) + "%";
+  }
+  boxes.forEach(b => b.addEventListener("change", () => { state[b.dataset.step] = b.checked; save(); render(); }));
+  document.getElementById("reset").addEventListener("click", () => { state = {}; save(); render(); });
+  document.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "scroll"; t.replaceWith(w); w.append(t); });
+  document.querySelectorAll("pre").forEach(pre => {
+    const btn = document.createElement("button"); btn.className = "copy"; btn.type = "button"; btn.textContent = "Copier";
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector("code").textContent.trim()); btn.textContent = "Copié ✓"; }
+      catch { btn.textContent = "Sélectionnez le texte"; }
+      setTimeout(() => { btn.textContent = "Copier"; }, 1800);
+    });
+    const box = document.createElement("div"); box.className = "codebox";
+    const bar = document.createElement("div"); bar.className = "codebar"; bar.append(btn);
+    pre.replaceWith(box); box.append(bar, pre);
+  });
+  render();
+}
+</script>
+</body>
+</html>

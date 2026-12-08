@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#210340">
+<title>API · MIL</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/mil.css">
+<script src="/static/docs.js" defer></script>
+</head>
+<body class="docs">
+<header class="hdr">
+  <a class="brand" href="/"><span class="mil">MIL</span><span class="brand-sub"><b>API</b>MIL Solutions</span></a>
+  <div class="chips"><span class="chip" id="version">…</span><a class="btn btn-ghost btn-sm" href="/api/v1/openapi.json">OpenAPI (JSON)</a></div>
+</header>
+<main>
+  <h1>API de MIL</h1>
+  <p id="intro"></p>
+  <h2>Démarrer</h2>
+  <p>Un administrateur crée une clé (interface : Apprentissage → API de MIL, ou <code>python -m mil cle creer "Nom de l'application"</code>). Chaque requête porte l'en-tête <code>Authorization: Bearer mil_…</code>. Limite : un nombre de requêtes par minute et par clé (réponse 429 au-delà).</p>
+  <pre id="curl"></pre>
+  <h2>Points d'accès</h2>
+  <div id="endpoints"></div>
+</main>
+</body>
+</html>

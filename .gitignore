@@ -1,0 +1,11 @@
+config.toml
+donnees/
+__pycache__/
+.venv/
+*.log
+rapport-verification-*.md
+espace_travail/*
+.env
+*.env
+!deploy/mil.env.exemple
+mil.zip

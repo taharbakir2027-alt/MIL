@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#210340">
+<title>MIL · Assistant IA</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/mil.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#q">Aller à la saisie</a>
+<div class="app">
+  <header class="hdr">
+    <a class="brand" href="/"><span class="mil">MIL</span><span class="brand-sub"><b>Assistant IA</b>MIL Solutions</span></a>
+    <div class="chips">
+      <span id="engine" class="chip">…</span>
+      <span id="queue" class="chip opt" hidden></span>
+      <label class="sr" for="ton">Ton des réponses</label>
+      <select id="ton">
+        <option value="professionnel">Ton professionnel</option><option value="pedagogique">Ton pédagogique</option>
+        <option value="concis">Ton concis</option><option value="convivial">Ton convivial</option>
+        <option value="technique">Ton technique</option><option value="__libre">Autre ton…</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" id="newConv" type="button">Nouvelle conversation</button>
+      <button class="btn btn-ghost btn-sm" id="learnBtn" type="button" aria-controls="panel">Apprentissage</button>
+    </div>
+    <span class="who"><span class="avatar" id="avatar">·</span><button class="link-btn" id="logout" type="button">Déconnexion</button></span>
+  </header>
+
+  <main class="log" id="log" aria-live="polite">
+    <div class="thread" id="thread">
+      <div class="empty" id="empty">
+        <span class="mil">MIL</span>
+        <p>Posez une question, joignez un document ou une photo, ou demandez une application.</p>
+        <div class="suggest">
+          <button class="btn btn-soft btn-sm" type="button" data-q="Quelles sont nos procédures internes de sauvegarde ?">Procédures internes</button>
+          <button class="btn btn-soft btn-sm" type="button" data-q="Analyse le document joint : constat, risques et recommandations.">Analyser un document</button>
+          <button class="btn btn-soft btn-sm" type="button" data-q="Crée une petite application web de suivi des tâches de l'équipe, avec ses tests.">Créer une application</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="composer">
+    <div class="files" id="files"></div>
+    <form id="f">
+      <input type="file" id="fileInput" multiple hidden>
+      <button type="button" class="icon-btn" id="attach" title="Joindre des documents ou des photos" aria-label="Joindre des fichiers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5 12.6 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+      </button>
+      <label class="sr" for="q">Votre message</label>
+      <textarea id="q" placeholder="Votre question…" title="Entrée pour envoyer, Maj+Entrée pour aller à la ligne"></textarea>
+      <button class="btn btn-primary btn-pill send" id="send" type="submit">Envoyer</button>
+    </form>
+  </footer>
+</div>
+
+<aside class="panel" id="panel" hidden>
+  <div class="row between"><h2>Apprentissage</h2><button class="btn btn-soft btn-sm" id="closePanel" type="button">Fermer</button></div>
+  <div class="stats" id="stats"></div>
+  <h3>Enseigner un texte</h3>
+  <p class="help">Procédure, compte rendu, fiche produit… ajouté à la base de connaissances avec votre nom.</p>
+  <label class="sr" for="teachTitle">Titre</label><input id="teachTitle" placeholder="Titre (facultatif)">
+  <label class="sr" for="teachText">Texte</label><textarea id="teachText" placeholder="Collez le texte à apprendre"></textarea>
+  <button class="btn btn-soft btn-sm" id="teachBtn" type="button">Apprendre ce texte</button>
+  <h3>Ajouter un document</h3>
+  <p class="help">PDF, Word, Excel, PowerPoint, texte : indexé immédiatement.</p>
+  <div class="picker"><input type="file" id="docInput" hidden><button class="btn btn-soft btn-sm" id="docPick" type="button">Choisir un fichier</button><span class="name" id="docName">Aucun fichier choisi</span></div>
+  <button class="btn btn-primary btn-sm" id="docBtn" type="button">Ajouter à la base</button>
+  <h3>Apprendre depuis Internet</h3>
+  <p class="help">MIL recherche, lit, croise les sources et rédige une fiche sourcée, conservée pour l'usage hors ligne.</p>
+  <label class="sr" for="webTopic">Sujet ou adresse</label><input id="webTopic" placeholder="Sujet ou adresse d'une page (https://…)">
+  <button class="btn btn-soft btn-sm" id="webBtn" type="button">Rechercher et apprendre</button>
+  <h3>Règles de l'équipe</h3>
+  <ul id="rules"></ul>
+  <div class="row admin-only" hidden><label class="sr" for="ruleText">Nouvelle règle</label><input id="ruleText" placeholder="Nouvelle règle"><button class="btn btn-soft btn-sm" id="ruleBtn" type="button">Ajouter</button></div>
+  <h3>Leçons en attente de validation</h3>
+  <ul id="pending"></ul>
+  <h3>Leçons apprises (50 dernières)</h3>
+  <ul id="lessons"></ul>
+  <button class="btn btn-soft btn-sm admin-only" id="consolidateBtn" type="button" hidden>Consolider la mémoire</button>
+  <h3>Mon mot de passe</h3>
+  <label class="sr" for="pwOld">Mot de passe actuel</label><input id="pwOld" type="password" autocomplete="current-password" placeholder="Mot de passe actuel">
+  <label class="sr" for="pwNew">Nouveau mot de passe</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Nouveau (12 caractères, 3 types)">
+  <button class="btn btn-soft btn-sm" id="pwBtn" type="button">Changer mon mot de passe</button>
+  <div class="admin-only" hidden>
+    <h3>Utilisateurs</h3>
+    <p class="help">Vous seul créez les comptes. Chaque compte reçoit un mot de passe temporaire, à changer à la première connexion ; un code est ensuite envoyé par e-mail à chaque connexion.</p>
+    <div class="row"><label class="sr" for="uMail">Adresse e-mail</label><input id="uMail" type="email" placeholder="adresse e-mail"></div>
+    <div class="row"><label class="sr" for="uName">Nom</label><input id="uName" placeholder="Nom (facultatif)"><button class="btn btn-soft btn-sm" id="uBtn" type="button">Créer le compte</button></div>
+    <div id="newUser"></div>
+    <ul id="users"></ul>
+    <h3>Journal de sécurité</h3>
+    <ul id="journal" class="journal"></ul>
+  </div>
+  <h3>API de MIL</h3>
+  <p class="help">D'autres applications peuvent utiliser MIL par son API : <a href="/api/docs" target="_blank" rel="noopener">documentation</a>.</p>
+  <p class="help admin-only" hidden>Tester le fonctionnement réel de MIL : <a href="/test">banc d'essai</a>.</p>
+  <div class="admin-only" hidden>
+    <div class="row"><label class="sr" for="keyName">Nom de la clé</label><input id="keyName" placeholder="Application (ex. CRM)"><button class="btn btn-soft btn-sm" id="keyBtn" type="button">Créer une clé</button></div>
+    <div id="newKey"></div>
+    <ul id="keys"></ul>
+  </div>
+</aside>
+</body>
+</html>

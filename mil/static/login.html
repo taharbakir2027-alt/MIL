@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#210340">
+<title>Connexion · MIL</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/mil.css">
+<script src="/static/login.js" defer></script>
+</head>
+<body class="auth-page">
+<a class="skip" href="#main">Aller au contenu</a>
+<main id="main" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <h1 class="mil">MIL</h1>
+      <p>Assistant IA sécurisé · <b>MIL Solutions</b></p>
+    </div>
+    <div id="error" class="flash" role="alert" hidden></div>
+    <div id="info" class="info" role="status" hidden></div>
+
+    <form id="step-password" class="auth-form" novalidate>
+      <div class="field">
+        <label for="identifiant">Adresse e-mail</label>
+        <input id="identifiant" name="identifiant" type="email" autocomplete="username" placeholder="vous@entreprise.tn" required autofocus>
+      </div>
+      <div class="field">
+        <label for="mot_de_passe">Mot de passe</label>
+        <div class="pw-wrap">
+          <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          <button class="link-btn" type="button" data-toggle="mot_de_passe">Afficher</button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-pill btn-block" type="submit">Se connecter</button>
+    </form>
+
+    <form id="step-code" class="auth-form" novalidate hidden>
+      <p class="auth-lead">Deuxième identification : saisissez le code reçu par e-mail à <b id="email"></b>.</p>
+      <div class="field">
+        <label for="code">Code de vérification</label>
+        <input id="code" name="code" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••" required>
+      </div>
+      <button class="btn btn-primary btn-pill btn-block" type="submit">Vérifier</button>
+      <p class="auth-help"><button class="link-btn" type="button" id="resend">Renvoyer un code</button> · <button class="link-btn" type="button" data-restart>Recommencer</button></p>
+    </form>
+
+    <form id="step-change" class="auth-form" novalidate hidden>
+      <p class="auth-lead">Première connexion : choisissez votre mot de passe personnel.</p>
+      <div class="field">
+        <label for="nouveau">Nouveau mot de passe</label>
+        <div class="pw-wrap">
+          <input id="nouveau" type="password" autocomplete="new-password" required>
+          <button class="link-btn" type="button" data-toggle="nouveau">Afficher</button>
+        </div>
+      </div>
+      <ul class="rules" id="rules">
+        <li data-rule="len">Au moins 12 caractères</li>
+        <li data-rule="classes">3 types parmi minuscules, majuscules, chiffres, symboles</li>
+        <li data-rule="ident">Ne contient pas votre identifiant</li>
+      </ul>
+      <div class="field">
+        <label for="confirmation">Confirmation</label>
+        <input id="confirmation" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn-primary btn-pill btn-block" type="submit">Enregistrer et entrer</button>
+    </form>
+    <p class="auth-help">Mot de passe oublié ? Seul l’administrateur peut le réinitialiser.</p>
+    <hr class="auth-sep">
+    <p class="auth-note">Accès confidentiel — réservé aux utilisateurs autorisés</p>
+    <img class="auth-mark" src="/static/logo.svg" alt="" width="44" height="44">
+  </div>
+  <p class="auth-meta">© 2026 <b>MIL Solutions</b> — assistant IA hébergé sur vos serveurs</p>
+</main>
+</body>
+</html>

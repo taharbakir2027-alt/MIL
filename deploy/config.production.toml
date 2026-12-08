@@ -1,0 +1,50 @@
+# Configuration de production de MIL sur https://mil.cabinet-tb.tn
+# Copiée en /opt/mil/config.toml lors de l'installation (voir deploy/MISE-EN-LIGNE.md).
+
+[general]
+mode = "auto"
+data_dir = "donnees"
+workspace_dir = "espace_travail"
+knowledge_dir = "connaissances"
+
+# Phase 1 : les modèles tournent sur le même serveur OVH, sans carte graphique (réponses lentes).
+# Phase 2 : remplacer l'adresse du moteur principal par celle du serveur GPU (réseau privé OVH).
+[moteurs.principal]
+type = "ollama"
+url = "http://127.0.0.1:11434"
+modele = "qwen3:8b"
+modele_vision = "qwen2.5vl:7b"
+num_ctx = 16384
+delai_s = 900
+
+[moteurs.secours]
+type = "ollama"
+url = "http://127.0.0.1:11434"
+modele = "qwen3:4b"
+modele_vision = ""
+num_ctx = 8192
+delai_s = 600
+
+[internet]
+recherche_url = ""
+lecture_pages = true
+
+[securite]
+administrateur = "t.bakir@tb.tn"
+session_inactivite_min = 30
+session_max_h = 8
+allow_shell = false
+
+[double_authentification]
+mode = "supabase"
+supabase_url_env = "SUPABASE_URL"
+supabase_cle_env = "SUPABASE_CLE"
+creer_utilisateur = false
+
+[web]
+host = "127.0.0.1"
+port = 8765
+cookie_securise = true
+proxy_de_confiance = true
+origines_autorisees = []
+limite_requetes_minute = 60

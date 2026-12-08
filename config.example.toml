@@ -1,0 +1,146 @@
+# Configuration de MIL — copiez ce fichier en config.toml et adaptez-le.
+# MIL fonctionne entièrement sur vos serveurs : aucun service d'IA externe n'est nécessaire.
+
+[general]
+# auto      : moteur principal (serveur d'IA) s'il répond, sinon moteur de secours (recommandé)
+# principal : toujours le moteur principal (erreur s'il est injoignable)
+# secours   : toujours le moteur de secours — rien ne quitte le poste (sujets confidentiels)
+mode = "auto"
+data_dir = "donnees"              # base SQLite : comptes, clés d'API, historique, mémoire, index
+workspace_dir = "espace_travail"  # seul dossier accessible aux outils fichiers
+knowledge_dir = "connaissances"   # documents indexés pour la recherche
+max_tool_iterations = 30          # étapes d'outils par question (développement : 30 à 60)
+historique_tours = 12             # tours de conversation transmis au modèle
+verification_ttl_s = 30           # fréquence du test de disponibilité du serveur principal
+
+# ---------------------------------------------------------------------------------------------
+# Moteurs d'IA (modèles open-weight hébergés par vous)
+#   type = "ollama" : serveur Ollama (https://ollama.com), url = "http://hote:11434"
+#   type = "openai" : tout serveur au format compatible OpenAI hébergé par vous — vLLM, llama.cpp
+#                     (llama-server), LM Studio, LocalAI… ; url = "http://hote:8000/v1"
+#   vision = true   : le modèle lit lui-même les images ; sinon modele_vision les décrit
+#   cle_api_env     : nom d'une variable d'environnement contenant la clé du serveur (si protégé)
+
+[moteurs.principal]               # modèle puissant, sur le serveur d'IA (GPU)
+type = "ollama"
+url = "http://localhost:11434"    # ex. "http://serveur-ia.interne:11434"
+modele = "qwen3:32b"              # 24-48 Go de VRAM ; serveurs plus gros : qwen3:235b, llama3.3:70b…
+modele_vision = "qwen2.5vl:32b"
+vision = false
+num_ctx = 32768
+delai_s = 900
+cle_api_env = ""
+
+[moteurs.secours]                 # modèle léger, sur le poste : prend le relais si le serveur est injoignable
+type = "ollama"
+url = "http://localhost:11434"
+modele = "qwen3:8b"
+modele_vision = "qwen2.5vl:7b"
+vision = false
+num_ctx = 16384
+delai_s = 600
+cle_api_env = ""
+
+[internet]
+# Recherche web : moteur SearXNG (open source, auto-hébergeable) avec le format JSON activé,
+# ex. "https://recherche.mil-solutions.tn/search". Vide = pas de recherche web.
+recherche_url = ""
+lecture_pages = true              # lire une page web à partir de son adresse
+hotes_internes_autorises = []     # pages internes lisibles malgré la protection (ex. ["intranet.local"])
+
+[style]
+# Ton par défaut : professionnel | pedagogique | concis | convivial | technique
+# ou une description libre, ex. "formel, pour un comité de direction". Modifiable dans la conversation.
+ton = "professionnel"
+structure = true                  # titres numérotés + section « Contrôle qualité »
+
+[qualite]
+# Relecture critique avant affichage : toujours | secours (seulement le moteur de secours) | jamais
+relecture = "toujours"
+
+[apprentissage]
+validation_humaine = false        # true : les leçons automatiques attendent /valider <n°>
+lecons_autocritique = true
+capture_web = true                # conserver les pages web lues pour l'usage hors ligne
+# Réponses du moteur de secours pendant une panne : revérifiées par le moteur principal à son retour.
+# jamais | incertaines | toutes  (jamais appliqué en mode "secours" volontaire)
+reverifier_hors_ligne = "incertaines"
+sujets_veille = []                # sujets mis à jour par /veille
+
+[securite]
+administrateur = "t.bakir@tb.tn"  # SEUL administrateur : lui seul crée les comptes et les clés d'API
+session_inactivite_min = 30       # déconnexion après 30 min sans activité
+session_max_h = 8                 # durée maximale d'une session
+allow_shell = false               # exécution de commandes (tests, dépendances…) dans espace_travail/
+confirm_shell = true
+delai_commande_s = 300
+
+[double_authentification]
+# Après le mot de passe, un code à usage unique est envoyé par e-mail via Supabase (comme le portail d'audit).
+# supabase : obligatoire dès que MIL est exposé au réseau · aucune : développement sur le poste uniquement
+mode = "supabase"
+supabase_url_env = "SUPABASE_URL"   # noms des variables d'environnement (valeurs dans /etc/mil/mil.env)
+supabase_cle_env = "SUPABASE_CLE"   # clé PUBLIQUE du projet (sb_publishable_… ou anon), jamais la clé secrète
+creer_utilisateur = false           # false : chaque adresse doit d'abord être ajoutée dans Supabase (plus strict)
+
+[outils]
+navigateur = ""                   # Chromium pour l'aperçu des pages (vide = celui de Playwright)
+
+[web]
+host = "127.0.0.1"                # "0.0.0.0" pour l'équipe ; en production, derrière un proxy HTTPS
+port = 8765
+cookie_securise = false           # true dès que MIL est servi en HTTPS (obligatoire en ligne)
+proxy_de_confiance = false        # true derrière Caddy/nginx sur la même machine (adresse réelle des clients)
+origines_autorisees = []          # sites autorisés à appeler l'API depuis un navigateur (CORS)
+limite_requetes_minute = 60       # par clé d'API
+
+# ---------------------------------------------------------------------------------------------
+# API d'autres applications que MIL peut appeler (outil appeler_api)
+# Les secrets ne s'écrivent PAS ici : ${VARIABLE} est lu dans l'environnement.
+#
+# [[api_externes]]
+# nom = "facturation"
+# description = "Logiciel de facturation : clients, factures, paiements"
+# url_base = "https://facturation.exemple.tn/api/v2"
+# methodes = ["GET"]                     # ajouter "POST" etc. pour autoriser l'écriture
+# confirmer_ecriture = true
+# en_tetes = { Authorization = "Bearer ${FACTURATION_TOKEN}" }
+
+# ---------------------------------------------------------------------------------------------
+# Applications connectées par MCP (Model Context Protocol, standard ouvert des connecteurs d'IA)
+# Chaque [[connecteurs]] ajoute une application. Les outils apparaissent sous le nom
+# <nom>__<outil>. Les secrets ne s'écrivent PAS ici : ${VARIABLE} est lu dans l'environnement.
+#
+#   confirmer = "ecriture" (défaut) : confirmation pour toute action qui n'est pas en lecture seule
+#               "toujours" | "jamais"
+#   outils = [...]          : n'exposer que ces outils ;  outils_exclus = [...] : masquer ceux-ci
+#   actif = false           : désactiver sans supprimer
+#
+# Exemples (à adapter ; vérifiez la documentation du serveur MCP de chaque service) :
+#
+# [[connecteurs]]                      # fichiers d'un dossier du poste — fonctionne hors ligne
+# nom = "fichiers"
+# commande = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "/chemin/vers/dossier"]
+#
+# [[connecteurs]]                      # dépôts Git locaux — fonctionne hors ligne
+# nom = "git"
+# commande = "uvx"
+# args = ["mcp-server-git", "--repository", "/chemin/vers/depot"]
+#
+# [[connecteurs]]                      # GitHub (serveur officiel, via Docker)
+# nom = "github"
+# commande = "docker"
+# args = ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"]
+# env = { GITHUB_PERSONAL_ACCESS_TOKEN = "${GITHUB_TOKEN}" }
+#
+# [[connecteurs]]                      # tout service exposant un serveur MCP distant (HTTP)
+# nom = "monservice"
+# url = "https://exemple.com/mcp"
+# en_tetes = { Authorization = "Bearer ${MONSERVICE_TOKEN}" }
+#
+# [[connecteurs]]                      # service en ligne avec connexion par navigateur (OAuth)
+# nom = "monespace"                    # 1re connexion : lancer « python -m mil », autoriser
+# url = "https://exemple.com/mcp"      # l'accès dans le navigateur ; les jetons sont ensuite conservés
+# oauth = true                         # dans donnees/oauth/ et renouvelés automatiquement.
+# oauth_port = 33418                   # port local de retour du navigateur (facultatif)
