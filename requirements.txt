@@ -1,4 +1,4 @@
-requests>=2.31
+requests>=2.34.2
 mcp>=2.3              # applications connectées (protocole MCP)
 pypdf>=4.0            # PDF
 pypdfium2>=4.0        # PDF scannés (rendu des pages en images)
