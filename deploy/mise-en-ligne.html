@@ -96,27 +96,33 @@ Dépôt du code : <strong>github.com/taharbakir2027-alt/MIL</strong> (privé).</
 <ol>
 <li><strong>New project</strong> → nom <code>mil-auth</code> → région Europe (Paris ou Francfort) → mot de passe de base de données
    long et aléatoire (à garder dans votre gestionnaire de mots de passe ; MIL ne l'utilise pas).</li>
-<li><strong>Authentication → Sign In / Providers → Email</strong> :</li>
+<li><strong>Authentication → Sign In / Providers → Email</strong> :<ul>
 <li>fournisseur Email <strong>activé</strong> ;</li>
 <li><strong>Allow new users to sign up : désactivé</strong> (MIL n'inscrit personne : c'est vous qui ajoutez les comptes) ;</li>
 <li><strong>Email OTP Expiration</strong> : <code>600</code> secondes (10 minutes).</li>
+</ul>
+</li>
 <li><strong>Authentication → Emails → SMTP Settings</strong> : activez un <strong>SMTP personnalisé</strong>. C'est indispensable : le
    service d'envoi par défaut de Supabase est limité et ne livre pas aux adresses extérieures à votre équipe
-   Supabase. Avec une adresse e-mail OVH (ex. <code>no-reply@cabinet-tb.tn</code>) :</li>
+   Supabase. Avec une adresse e-mail OVH (ex. <code>no-reply@cabinet-tb.tn</code>) :<ul>
 <li>hôte <code>ssl0.ovh.net</code>, port <code>465</code>, identifiant = l'adresse complète, mot de passe de cette boîte ;</li>
 <li>expéditeur : <code>MIL &lt;no-reply@cabinet-tb.tn&gt;</code>.
    Dans la zone DNS de cabinet-tb.tn, l'enregistrement SPF doit inclure <code>include:mx.ovh.com</code> (souvent déjà
    présent) ; activez DKIM dans l'espace e-mail OVH. Sans cela, les codes risquent d'arriver en indésirables.</li>
-<li><strong>Authentication → Emails → Templates → Magic Link</strong> :</li>
+</ul>
+</li>
+<li><strong>Authentication → Emails → Templates → Magic Link</strong> :<ul>
 <li>Sujet : <code>Votre code de connexion à MIL</code></li>
 <li>Contenu (remplacez tout) :
-     <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Connexion à MIL<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+ <div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>Connexion à MIL<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Votre code de vérification :<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">p</span> <span class="na">style</span><span class="o">=</span><span class="s">"font-size:28px;font-weight:bold;letter-spacing:6px"</span><span class="p">&gt;</span>{{ .Token }}<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Il expire dans 10 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message
 et prévenez l'administrateur de MIL.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </code></pre></div>
    <code>{{ .Token }}</code> est le code : sans lui, l'e-mail contiendrait un lien inutilisable par MIL.</li>
+</ul>
+</li>
 <li><strong>Authentication → Users → Add user → Create new user</strong> : <code>t.bakir@tb.tn</code>, un mot de passe long et
    aléatoire (MIL ne s'en sert pas), <strong>Auto Confirm User coché</strong>. À refaire pour chaque futur utilisateur de MIL.</li>
 <li><strong>Project Settings → API Keys</strong> : notez l'<strong>URL du projet</strong> (<code>https://xxxx.supabase.co</code>) et la clé
@@ -127,19 +133,23 @@ et prévenez l'administrateur de MIL.<span class="p">&lt;/</span><span class="nt
    <div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"mil-ovh"</span>
 </code></pre></div>
    La clé publique est le fichier <code>.ssh/id_ed25519.pub</code> de votre dossier personnel.</li>
-<li><strong>OVHcloud Manager → Bare Metal Cloud → VPS → Commander</strong> :</li>
+<li><strong>OVHcloud Manager → Bare Metal Cloud → VPS → Commander</strong> :<ul>
 <li>système <strong>Ubuntu 24.04</strong> ; localisation en <strong>France</strong> ;</li>
 <li>au moins <strong>8 vCPU et 24 Go de RAM</strong> (phase 1 : modèles d'IA sans carte graphique) ;</li>
 <li>ajoutez votre clé SSH publique lors de la commande ;</li>
 <li>option <em>sauvegarde automatisée</em> recommandée.
    Utilisez un serveur <strong>distinct</strong> de celui du portail d'audit (54.36.31.145) : une faille sur l'un
    n'atteint pas l'autre.</li>
+</ul>
+</li>
 <li>Notez l'<strong>adresse IPv4</strong> (et IPv6) du VPS, reçue par e-mail et visible dans le Manager.</li>
 </ol></section>
 <section class="card" id="s4"><div class="card-head"><h2>Étape 4 — Créer le sous-domaine mil.cabinet-tb.tn</h2><label class="done"><input type="checkbox" data-step="s4"> Étape terminée</label></div><ol>
-<li>Ouvrez la zone DNS de <strong>cabinet-tb.tn</strong> :</li>
+<li>Ouvrez la zone DNS de <strong>cabinet-tb.tn</strong> :<ul>
 <li>si elle est chez OVH : <strong>Web Cloud → Noms de domaine → cabinet-tb.tn → Zone DNS → Ajouter une entrée</strong> ;</li>
 <li>sinon : chez le registraire .tn où vous avez créé <code>audit.cabinet-tb.tn</code>.</li>
+</ul>
+</li>
 <li>Ajoutez une entrée de type <strong>A</strong> : sous-domaine <code>mil</code>, cible = <strong>IPv4 du VPS</strong>, TTL par défaut.</li>
 <li>Si le VPS a une IPv6 : ajoutez une entrée <strong>AAAA</strong> : sous-domaine <code>mil</code>, cible = IPv6 du VPS.</li>
 <li>Vérifiez (quelques minutes à quelques heures) depuis votre ordinateur :
@@ -218,10 +228,12 @@ Vérification (doit afficher <code>HTTP/2 200</code> et <code>strict-transport-s
    passe initial cesse alors de fonctionner.</li>
 <li><strong>Apprentissage → Tester le fonctionnement réel de MIL → banc d'essai</strong> → <em>Lancer les tests</em>. Sans carte
    graphique, comptez plusieurs minutes.</li>
-<li>Pour chaque collaborateur :</li>
+<li>Pour chaque collaborateur :<ul>
 <li>MIL : <strong>Apprentissage → Utilisateurs</strong> → adresse e-mail → <em>Créer le compte</em> → transmettez le mot de
-     passe temporaire par un canal sûr (en personne, par téléphone) ;</li>
+ passe temporaire par un canal sûr (en personne, par téléphone) ;</li>
 <li>Supabase : ajoutez la même adresse (étape 2.5), sinon elle ne recevra pas de code.</li>
+</ul>
+</li>
 </ol></section>
 <section class="card" id="s10"><div class="card-head"><h2>Étape 10 — Exploitation</h2><label class="done"><input type="checkbox" data-step="s10"> Étape terminée</label></div><ul>
 <li><strong>Mises à jour de MIL</strong> (après chaque modification poussée sur GitHub et validée par les contrôles) :

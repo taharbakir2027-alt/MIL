@@ -32,19 +32,19 @@ Un projet séparé de celui du portail d'audit évite de modifier ses e-mails et
 1. **New project** → nom `mil-auth` → région Europe (Paris ou Francfort) → mot de passe de base de données
    long et aléatoire (à garder dans votre gestionnaire de mots de passe ; MIL ne l'utilise pas).
 2. **Authentication → Sign In / Providers → Email** :
-   - fournisseur Email **activé** ;
-   - **Allow new users to sign up : désactivé** (MIL n'inscrit personne : c'est vous qui ajoutez les comptes) ;
-   - **Email OTP Expiration** : `600` secondes (10 minutes).
+    - fournisseur Email **activé** ;
+    - **Allow new users to sign up : désactivé** (MIL n'inscrit personne : c'est vous qui ajoutez les comptes) ;
+    - **Email OTP Expiration** : `600` secondes (10 minutes).
 3. **Authentication → Emails → SMTP Settings** : activez un **SMTP personnalisé**. C'est indispensable : le
    service d'envoi par défaut de Supabase est limité et ne livre pas aux adresses extérieures à votre équipe
    Supabase. Avec une adresse e-mail OVH (ex. `no-reply@cabinet-tb.tn`) :
-   - hôte `ssl0.ovh.net`, port `465`, identifiant = l'adresse complète, mot de passe de cette boîte ;
-   - expéditeur : `MIL <no-reply@cabinet-tb.tn>`.
+    - hôte `ssl0.ovh.net`, port `465`, identifiant = l'adresse complète, mot de passe de cette boîte ;
+    - expéditeur : `MIL <no-reply@cabinet-tb.tn>`.
    Dans la zone DNS de cabinet-tb.tn, l'enregistrement SPF doit inclure `include:mx.ovh.com` (souvent déjà
    présent) ; activez DKIM dans l'espace e-mail OVH. Sans cela, les codes risquent d'arriver en indésirables.
 4. **Authentication → Emails → Templates → Magic Link** :
-   - Sujet : `Votre code de connexion à MIL`
-   - Contenu (remplacez tout) :
+    - Sujet : `Votre code de connexion à MIL`
+    - Contenu (remplacez tout) :
      ```html
      <h2>Connexion à MIL</h2>
      <p>Votre code de vérification :</p>
@@ -66,10 +66,10 @@ Un projet séparé de celui du portail d'audit évite de modifier ses e-mails et
    ```
    La clé publique est le fichier `.ssh/id_ed25519.pub` de votre dossier personnel.
 2. **OVHcloud Manager → Bare Metal Cloud → VPS → Commander** :
-   - système **Ubuntu 24.04** ; localisation en **France** ;
-   - au moins **8 vCPU et 24 Go de RAM** (phase 1 : modèles d'IA sans carte graphique) ;
-   - ajoutez votre clé SSH publique lors de la commande ;
-   - option *sauvegarde automatisée* recommandée.
+    - système **Ubuntu 24.04** ; localisation en **France** ;
+    - au moins **8 vCPU et 24 Go de RAM** (phase 1 : modèles d'IA sans carte graphique) ;
+    - ajoutez votre clé SSH publique lors de la commande ;
+    - option *sauvegarde automatisée* recommandée.
    Utilisez un serveur **distinct** de celui du portail d'audit (54.36.31.145) : une faille sur l'un
    n'atteint pas l'autre.
 3. Notez l'**adresse IPv4** (et IPv6) du VPS, reçue par e-mail et visible dans le Manager.
@@ -77,8 +77,8 @@ Un projet séparé de celui du portail d'audit évite de modifier ses e-mails et
 ## Étape 4 — Créer le sous-domaine mil.cabinet-tb.tn
 
 1. Ouvrez la zone DNS de **cabinet-tb.tn** :
-   - si elle est chez OVH : **Web Cloud → Noms de domaine → cabinet-tb.tn → Zone DNS → Ajouter une entrée** ;
-   - sinon : chez le registraire .tn où vous avez créé `audit.cabinet-tb.tn`.
+    - si elle est chez OVH : **Web Cloud → Noms de domaine → cabinet-tb.tn → Zone DNS → Ajouter une entrée** ;
+    - sinon : chez le registraire .tn où vous avez créé `audit.cabinet-tb.tn`.
 2. Ajoutez une entrée de type **A** : sous-domaine `mil`, cible = **IPv4 du VPS**, TTL par défaut.
 3. Si le VPS a une IPv6 : ajoutez une entrée **AAAA** : sous-domaine `mil`, cible = IPv6 du VPS.
 4. Vérifiez (quelques minutes à quelques heures) depuis votre ordinateur :
@@ -190,9 +190,9 @@ curl -sI https://mil.cabinet-tb.tn/connexion
 4. **Apprentissage → Tester le fonctionnement réel de MIL → banc d'essai** → *Lancer les tests*. Sans carte
    graphique, comptez plusieurs minutes.
 5. Pour chaque collaborateur :
-   - MIL : **Apprentissage → Utilisateurs** → adresse e-mail → *Créer le compte* → transmettez le mot de
+    - MIL : **Apprentissage → Utilisateurs** → adresse e-mail → *Créer le compte* → transmettez le mot de
      passe temporaire par un canal sûr (en personne, par téléphone) ;
-   - Supabase : ajoutez la même adresse (étape 2.5), sinon elle ne recevra pas de code.
+    - Supabase : ajoutez la même adresse (étape 2.5), sinon elle ne recevra pas de code.
 
 ## Étape 10 — Exploitation
 
