@@ -71,8 +71,8 @@ blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--accent);backgro
 <main>
   <h1>Mettre MIL en ligne sur mil.cabinet-tb.tn</h1>
   <div class="intro"><p>Durée : environ 2 heures. Les intitulés des menus OVH, Supabase et GitHub peuvent varier légèrement selon
-leurs mises à jour. Les commandes se copient telles quelles ; seul <code>VOTRE-NOM</code> (votre nom d'utilisateur GitHub)
-et l'adresse IP du serveur sont à remplacer.</p></div>
+leurs mises à jour. Les commandes se copient telles quelles ; seule l'adresse IP du serveur est à remplacer.
+Dépôt du code : <strong>github.com/taharbakir2027-alt/MIL</strong> (privé).</p></div>
   <section class="card" id="s0"><div class="card-head"><h2>Avant de commencer</h2></div><ul>
 <li>Vos comptes <strong>GitHub</strong>, <strong>Supabase</strong> et <strong>OVH</strong> ouverts dans le navigateur.</li>
 <li>La boîte e-mail <strong>t.bakir@tb.tn</strong> opérationnelle : c'est elle qui recevra les codes de connexion.</li>
@@ -86,8 +86,8 @@ et l'adresse IP du serveur sont à remplacer.</p></div>
    .gitignore, pas de licence). Le dépôt doit être vide.</li>
 <li>Votre compte : <strong>Settings → Password and authentication</strong> → vérifiez que l'authentification à deux
    facteurs est activée.</li>
-<li>Transmettez l'adresse du dépôt (ex. <code>github.com/VOTRE-NOM/mil</code>) à Claude, qui y déposera le code.
-   (Autre possibilité : depuis l'archive <code>mil.zip</code> fournie, voir l'annexe A.)</li>
+<li>Le code y a été déposé (branche <code>main</code>). Onglet <strong>Actions</strong> du dépôt : le contrôle « Contrôles MIL » doit
+   être vert (tests et audit des dépendances).</li>
 <li>Une fois le code déposé, dans le dépôt : <strong>Settings → Code security</strong> → activez <em>Dependabot alerts</em>,
    <em>Secret scanning</em> et <em>Push protection</em>. Puis <strong>Settings → Branches → Add rule</strong> sur <code>main</code> →
    <em>Require status checks to pass</em> → cochez « Contrôles MIL / tests ».</li>
@@ -174,10 +174,10 @@ Vérification : <code>ollama list</code> affiche les trois modèles. Ollama n'é
 </code></pre></div>
    Dans GitHub : dépôt <code>mil</code> → <strong>Settings → Deploy keys → Add deploy key</strong> → titre <code>Serveur OVH</code> → collez la
    ligne affichée → <strong>ne cochez pas</strong> <em>Allow write access</em>.</li>
-<li>Récupérer le code (remplacez <code>VOTRE-NOM</code>) :
+<li>Récupérer le code :
    <div class="highlight"><pre><span></span><code><span class="nb">printf</span><span class="w"> </span><span class="s1">'Host github-mil\n  HostName github.com\n  User git\n  IdentityFile /root/.ssh/mil_deploy\n  IdentitiesOnly yes\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/root/.ssh/config
 </code></pre></div>
-   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>github-mil:VOTRE-NOM/mil.git<span class="w"> </span>/opt/mil
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>github-mil:taharbakir2027-alt/MIL.git<span class="w"> </span>/opt/mil
 </code></pre></div>
    À la question sur l'authenticité de github.com, comparez l'empreinte affichée (<code>SHA256:…</code>) à celle publiée
    par GitHub pour la même famille de clé (ED25519, ECDSA ou RSA), sur la page officielle ouverte dans votre
@@ -287,7 +287,7 @@ Le port d'Ollama ne doit être accessible que par le réseau privé, jamais depu
 </tbody>
 </table></section>
 <section class="card" id="s13"><div class="card-head"><h2>Annexe A — Déposer le code sur GitHub depuis votre ordinateur</h2></div><p>Si vous préférez le faire vous-même à partir de l'archive <code>mil.zip</code> (Git installé sur votre ordinateur) :
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"MIL : première version"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/VOTRE-NOM/mil.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>mil<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"MIL : première version"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/taharbakir2027-alt/MIL.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
 </code></pre></div></p></section>
 </main>
 <script>

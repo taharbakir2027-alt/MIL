@@ -1,8 +1,8 @@
 # Mettre MIL en ligne sur https://mil.cabinet-tb.tn
 
 Durée : environ 2 heures. Les intitulés des menus OVH, Supabase et GitHub peuvent varier légèrement selon
-leurs mises à jour. Les commandes se copient telles quelles ; seul `VOTRE-NOM` (votre nom d'utilisateur GitHub)
-et l'adresse IP du serveur sont à remplacer.
+leurs mises à jour. Les commandes se copient telles quelles ; seule l'adresse IP du serveur est à remplacer.
+Dépôt du code : **github.com/taharbakir2027-alt/MIL** (privé).
 
 ## Avant de commencer
 
@@ -19,8 +19,8 @@ et l'adresse IP du serveur sont à remplacer.
    .gitignore, pas de licence). Le dépôt doit être vide.
 2. Votre compte : **Settings → Password and authentication** → vérifiez que l'authentification à deux
    facteurs est activée.
-3. Transmettez l'adresse du dépôt (ex. `github.com/VOTRE-NOM/mil`) à Claude, qui y déposera le code.
-   (Autre possibilité : depuis l'archive `mil.zip` fournie, voir l'annexe A.)
+3. Le code y a été déposé (branche `main`). Onglet **Actions** du dépôt : le contrôle « Contrôles MIL » doit
+   être vert (tests et audit des dépendances).
 4. Une fois le code déposé, dans le dépôt : **Settings → Code security** → activez *Dependabot alerts*,
    *Secret scanning* et *Push protection*. Puis **Settings → Branches → Add rule** sur `main` →
    *Require status checks to pass* → cochez « Contrôles MIL / tests ».
@@ -129,12 +129,12 @@ Vérification : `ollama list` affiche les trois modèles. Ollama n'écoute que s
    ```
    Dans GitHub : dépôt `mil` → **Settings → Deploy keys → Add deploy key** → titre `Serveur OVH` → collez la
    ligne affichée → **ne cochez pas** *Allow write access*.
-2. Récupérer le code (remplacez `VOTRE-NOM`) :
+2. Récupérer le code :
    ```bash
    printf 'Host github-mil\n  HostName github.com\n  User git\n  IdentityFile /root/.ssh/mil_deploy\n  IdentitiesOnly yes\n' | sudo tee -a /root/.ssh/config
    ```
    ```bash
-   sudo git clone github-mil:VOTRE-NOM/mil.git /opt/mil
+   sudo git clone github-mil:taharbakir2027-alt/MIL.git /opt/mil
    ```
    À la question sur l'authenticité de github.com, comparez l'empreinte affichée (`SHA256:…`) à celle publiée
    par GitHub pour la même famille de clé (ED25519, ECDSA ou RSA), sur la page officielle ouverte dans votre
@@ -238,5 +238,5 @@ Le port d'Ollama ne doit être accessible que par le réseau privé, jamais depu
 
 Si vous préférez le faire vous-même à partir de l'archive `mil.zip` (Git installé sur votre ordinateur) :
 ```bash
-cd mil && git init -b main && git add . && git commit -m "MIL : première version" && git remote add origin https://github.com/VOTRE-NOM/mil.git && git push -u origin main
+cd mil && git init -b main && git add . && git commit -m "MIL : première version" && git remote add origin https://github.com/taharbakir2027-alt/MIL.git && git push -u origin main
 ```
